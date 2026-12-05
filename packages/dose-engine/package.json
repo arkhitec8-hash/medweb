@@ -2,7 +2,7 @@
   "name": "@medweb/dose-engine",
   "version": "0.1.0",
   "description": "Pure TypeScript implementation of docs/dose-rules.md for instant on-screen feedback. The database is the authority.",
-  "license": "UNLICENSED",
+  "license": "AGPL-3.0-only",
   "private": true,
   "type": "module",
   "engines": {

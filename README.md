@@ -46,4 +46,6 @@ To use a real backend, see `supabase/README.md` and `apps/mobile/.env.example`.
 
 ## Licence
 
-Not yet chosen. Until a licence file is added, all rights are reserved.
+GNU Affero General Public License v3.0 (AGPL-3.0). See `LICENSE`.
+
+You may use, change and share this software. If you run a changed version as a service for other people, you must make your changes available under the same licence. It comes with no warranty.
