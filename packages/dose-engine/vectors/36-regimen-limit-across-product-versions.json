@@ -1,0 +1,170 @@
+{
+  "name": "regimen_limit_across_product_versions",
+  "description": "The product's strength was corrected from 5 mg to 10 mg per capsule (a new version with product_lineage_id = the original) and the regimen moved to it. Regimen-scope limits recorded on the old regimen row apply to every version. Capsules: 2 (v1) + 1 (v2) + 1 proposed = 4 > 3, blocked until ev-1 leaves at 02:00. mg: 2 x 5 + 1 x 10 + 1 x 10 = 30 of 30 mg, within, because each past dose keeps its own version's strength (re-pricing ev-1 at 10 mg would give 40).",
+  "input": {
+    "now": "2026-12-05T12:00:00Z",
+    "products": [
+      {
+        "id": "prod-oxycodone-5-ir",
+        "name": "Oxycodone 5 mg capsule",
+        "form": "capsule",
+        "release": "immediate",
+        "unit": "capsule",
+        "ingredients": [
+          {
+            "ingredient": "oxycodone",
+            "mg_per_unit": 5
+          }
+        ]
+      },
+      {
+        "id": "prod-oxycodone-5-ir-v2",
+        "name": "Oxycodone 10 mg capsule (corrected strength)",
+        "form": "capsule",
+        "release": "immediate",
+        "unit": "capsule",
+        "ingredients": [
+          {
+            "ingredient": "oxycodone",
+            "mg_per_unit": 10
+          }
+        ],
+        "product_lineage_id": "prod-oxycodone-5-ir"
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-oxycodone-ir",
+        "product_id": "prod-oxycodone-5-ir",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "breakthrough pain",
+        "units_per_dose": 1,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr A",
+          "date": "2026-11-01",
+          "note": null
+        }
+      },
+      {
+        "id": "reg-oxycodone-ir-v2",
+        "product_id": "prod-oxycodone-5-ir-v2",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "breakthrough pain",
+        "units_per_dose": 1,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr A",
+          "date": "2026-11-01",
+          "note": null
+        },
+        "lineage_id": "reg-oxycodone-ir"
+      }
+    ],
+    "limits": [
+      {
+        "id": "lim-oxycodone-24h",
+        "scope": "ingredient",
+        "ingredient": "oxycodone",
+        "regimen_id": null,
+        "window_hours": 24,
+        "max_amount": 40,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr A",
+          "date": "2026-11-01",
+          "note": null
+        }
+      },
+      {
+        "id": "lim-oxycodone-ir-capsules-24h",
+        "scope": "regimen",
+        "ingredient": null,
+        "regimen_id": "reg-oxycodone-ir",
+        "window_hours": 24,
+        "max_amount": 3,
+        "amount_unit": "units",
+        "source": {
+          "prescriber": "Dr A",
+          "date": "2026-11-01",
+          "note": null
+        }
+      },
+      {
+        "id": "lim-oxycodone-ir-mg-24h",
+        "scope": "regimen",
+        "ingredient": "oxycodone",
+        "regimen_id": "reg-oxycodone-ir",
+        "window_hours": 24,
+        "max_amount": 30,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr A",
+          "date": "2026-11-01",
+          "note": null
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-1",
+        "regimen_id": "reg-oxycodone-ir",
+        "taken_at": "2026-12-05T02:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-2",
+        "regimen_id": "reg-oxycodone-ir-v2",
+        "taken_at": "2026-12-05T06:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 1,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      }
+    ],
+    "proposed": {
+      "regimen_id": "reg-oxycodone-ir-v2",
+      "units": 1,
+      "at": "2026-12-05T12:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": false,
+      "next_allowed_at": "2026-12-06T02:00:00Z",
+      "reasons": [
+        {
+          "rule": "regimen_window",
+          "limit_id": "lim-oxycodone-ir-capsules-24h",
+          "source": "Dr A, 2026-11-01",
+          "earliest_at": "2026-12-06T02:00:00Z"
+        }
+      ],
+      "totals": [
+        {
+          "ingredient": "oxycodone",
+          "window_hours": 24,
+          "used_mg": 20,
+          "proposed_mg": 10,
+          "max_mg": 40,
+          "contributing_dose_ids": [
+            "ev-1",
+            "ev-2"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

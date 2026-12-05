@@ -1,0 +1,118 @@
+{
+  "name": "liquid_ml_exact_decimal_arithmetic",
+  "description": "Liquid 24 mg/mL: 1.6 mL + 16.1 mL recorded (38.4 + 386.4 = 424.8 mg) + 2.3 mL proposed (55.2 mg) = exactly 480 mg of 480 mg and exactly 20 mL of 20 mL. Binary floating point gives 480.00000000000006 and 20.000000000000004, which would wrongly fail.",
+  "input": {
+    "now": "2026-12-05T10:00:00Z",
+    "products": [
+      {
+        "id": "prod-paracetamol-liquid-24",
+        "name": "Paracetamol oral liquid 120 mg/5 mL",
+        "form": "oral liquid",
+        "release": "immediate",
+        "unit": "mL",
+        "ingredients": [
+          {
+            "ingredient": "paracetamol",
+            "mg_per_unit": 24
+          }
+        ]
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-paracetamol-liquid-prn",
+        "product_id": "prod-paracetamol-liquid-24",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "fever",
+        "units_per_dose": 5,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr F",
+          "date": "2026-06-01",
+          "note": null
+        }
+      }
+    ],
+    "limits": [
+      {
+        "id": "lim-paracetamol-24h",
+        "scope": "ingredient",
+        "ingredient": "paracetamol",
+        "regimen_id": null,
+        "window_hours": 24,
+        "max_amount": 480,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr F",
+          "date": "2026-06-01",
+          "note": null
+        }
+      },
+      {
+        "id": "lim-liquid-ml-24h",
+        "scope": "regimen",
+        "ingredient": null,
+        "regimen_id": "reg-paracetamol-liquid-prn",
+        "window_hours": 24,
+        "max_amount": 20,
+        "amount_unit": "units",
+        "source": {
+          "prescriber": "Dr F",
+          "date": "2026-06-01",
+          "note": null
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-1",
+        "regimen_id": "reg-paracetamol-liquid-prn",
+        "taken_at": "2026-12-05T02:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 1.6,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-2",
+        "regimen_id": "reg-paracetamol-liquid-prn",
+        "taken_at": "2026-12-05T06:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 16.1,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      }
+    ],
+    "proposed": {
+      "regimen_id": "reg-paracetamol-liquid-prn",
+      "units": 2.3,
+      "at": "2026-12-05T10:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": true,
+      "next_allowed_at": "2026-12-05T10:00:00Z",
+      "reasons": [],
+      "totals": [
+        {
+          "ingredient": "paracetamol",
+          "window_hours": 24,
+          "used_mg": 424.8,
+          "proposed_mg": 55.2,
+          "max_mg": 480,
+          "contributing_dose_ids": [
+            "ev-1",
+            "ev-2"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

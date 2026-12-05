@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "medweb: personal health record",
+  "short_name": "medweb",
+  "description": "Medicines and doses, symptoms, visits and procedures on one timeline.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F5F2",
+  "theme_color": "#1B4F8F",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

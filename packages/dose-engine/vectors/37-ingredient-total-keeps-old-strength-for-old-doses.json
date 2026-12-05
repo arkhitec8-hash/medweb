@@ -1,0 +1,135 @@
+{
+  "name": "ingredient_total_keeps_old_strength_for_old_doses",
+  "description": "Liquid corrected from 24 mg/mL to 50 mg/mL. The two earlier 10 mL doses were logged on the old version: 2 x 240 = 480 mg. The proposed 10 mL on the new version is 500 mg. 480 + 500 = 980 of 1000 mg: within (re-pricing the old doses at 50 mg/mL would give 1500).",
+  "input": {
+    "now": "2026-12-05T10:00:00Z",
+    "products": [
+      {
+        "id": "prod-paracetamol-liquid-24",
+        "name": "Paracetamol oral liquid 120 mg/5 mL",
+        "form": "oral liquid",
+        "release": "immediate",
+        "unit": "mL",
+        "ingredients": [
+          {
+            "ingredient": "paracetamol",
+            "mg_per_unit": 24
+          }
+        ]
+      },
+      {
+        "id": "prod-paracetamol-liquid-v2",
+        "name": "Paracetamol oral liquid 250 mg/5 mL (corrected strength)",
+        "form": "oral liquid",
+        "release": "immediate",
+        "unit": "mL",
+        "ingredients": [
+          {
+            "ingredient": "paracetamol",
+            "mg_per_unit": 50
+          }
+        ],
+        "product_lineage_id": "prod-paracetamol-liquid-24"
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-paracetamol-liquid",
+        "product_id": "prod-paracetamol-liquid-24",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "fever",
+        "units_per_dose": 10,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr F",
+          "date": "2026-06-01",
+          "note": null
+        }
+      },
+      {
+        "id": "reg-paracetamol-liquid-v2",
+        "product_id": "prod-paracetamol-liquid-v2",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "fever",
+        "units_per_dose": 10,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr F",
+          "date": "2026-06-01",
+          "note": null
+        },
+        "lineage_id": "reg-paracetamol-liquid"
+      }
+    ],
+    "limits": [
+      {
+        "id": "lim-paracetamol-24h-1000",
+        "scope": "ingredient",
+        "ingredient": "paracetamol",
+        "regimen_id": null,
+        "window_hours": 24,
+        "max_amount": 1000,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr F",
+          "date": "2026-06-01",
+          "note": null
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-1",
+        "regimen_id": "reg-paracetamol-liquid",
+        "taken_at": "2026-12-05T02:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 10,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-2",
+        "regimen_id": "reg-paracetamol-liquid",
+        "taken_at": "2026-12-05T06:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 10,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      }
+    ],
+    "proposed": {
+      "regimen_id": "reg-paracetamol-liquid-v2",
+      "units": 10,
+      "at": "2026-12-05T10:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": true,
+      "next_allowed_at": "2026-12-05T10:00:00Z",
+      "reasons": [],
+      "totals": [
+        {
+          "ingredient": "paracetamol",
+          "window_hours": 24,
+          "used_mg": 480,
+          "proposed_mg": 500,
+          "max_mg": 1000,
+          "contributing_dose_ids": [
+            "ev-1",
+            "ev-2"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

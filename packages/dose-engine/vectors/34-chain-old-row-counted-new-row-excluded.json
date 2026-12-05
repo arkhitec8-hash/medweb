@@ -1,0 +1,134 @@
+{
+  "name": "chain_old_row_counted_new_row_excluded",
+  "description": "v1 counts toward the paracetamol total; its replacement v2 is excluded (Dr C). Each dose counts by the row it was logged on: ev-1 and ev-2 (v1) count, 2000 mg; ev-3 (v2) does not; the proposed v2 dose adds 0 mg. 2000 + 0 = 2000 of 2000 mg: within. (Counting ev-3 would give 3000; dropping the v1 doses would give 0.)",
+  "input": {
+    "now": "2026-12-05T10:00:00Z",
+    "products": [
+      {
+        "id": "prod-paracetamol-500",
+        "name": "Paracetamol 500 mg tablet",
+        "form": "tablet",
+        "release": "immediate",
+        "unit": "tablet",
+        "ingredients": [
+          {
+            "ingredient": "paracetamol",
+            "mg_per_unit": 500
+          }
+        ]
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-paracetamol-prn-v1",
+        "product_id": "prod-paracetamol-500",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "pain",
+        "units_per_dose": 2,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr B",
+          "date": "2026-10-10",
+          "note": null
+        }
+      },
+      {
+        "id": "reg-paracetamol-prn-v2-excluded",
+        "product_id": "prod-paracetamol-500",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "pain",
+        "units_per_dose": 2,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": false,
+        "exclusion": {
+          "authorised_by": "Dr C",
+          "reason": "Supervised by the pain team, who count it separately"
+        },
+        "source": {
+          "prescriber": "Dr C",
+          "date": "2026-09-15",
+          "note": null
+        },
+        "lineage_id": "reg-paracetamol-prn-v1"
+      }
+    ],
+    "limits": [
+      {
+        "id": "lim-paracetamol-24h-2000",
+        "scope": "ingredient",
+        "ingredient": "paracetamol",
+        "regimen_id": null,
+        "window_hours": 24,
+        "max_amount": 2000,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr B",
+          "date": "2026-10-10",
+          "note": null
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-1",
+        "regimen_id": "reg-paracetamol-prn-v1",
+        "taken_at": "2026-12-05T02:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-2",
+        "regimen_id": "reg-paracetamol-prn-v1",
+        "taken_at": "2026-12-05T06:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-3",
+        "regimen_id": "reg-paracetamol-prn-v2-excluded",
+        "taken_at": "2026-12-05T08:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      }
+    ],
+    "proposed": {
+      "regimen_id": "reg-paracetamol-prn-v2-excluded",
+      "units": 2,
+      "at": "2026-12-05T10:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": true,
+      "next_allowed_at": "2026-12-05T10:00:00Z",
+      "reasons": [],
+      "totals": [
+        {
+          "ingredient": "paracetamol",
+          "window_hours": 24,
+          "used_mg": 2000,
+          "proposed_mg": 0,
+          "max_mg": 2000,
+          "contributing_dose_ids": [
+            "ev-1",
+            "ev-2"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

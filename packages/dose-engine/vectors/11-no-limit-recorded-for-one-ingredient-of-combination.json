@@ -1,0 +1,86 @@
+{
+  "name": "no_limit_recorded_for_one_ingredient_of_combination",
+  "description": "A paracetamol limit is recorded but no codeine limit: the paracetamol total is checked and the warning still appears for codeine.",
+  "input": {
+    "now": "2026-12-05T12:00:00Z",
+    "products": [
+      {
+        "id": "prod-paracetamol-codeine",
+        "name": "Paracetamol 500 mg / codeine 8 mg tablet",
+        "form": "tablet",
+        "release": "immediate",
+        "unit": "tablet",
+        "ingredients": [
+          {
+            "ingredient": "paracetamol",
+            "mg_per_unit": 500
+          },
+          {
+            "ingredient": "codeine",
+            "mg_per_unit": 8
+          }
+        ]
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-paracetamol-codeine-prn",
+        "product_id": "prod-paracetamol-codeine",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "headache",
+        "units_per_dose": 2,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": null,
+          "date": null,
+          "note": "Pack label"
+        }
+      }
+    ],
+    "limits": [
+      {
+        "id": "lim-paracetamol-24h",
+        "scope": "ingredient",
+        "ingredient": "paracetamol",
+        "regimen_id": null,
+        "window_hours": 24,
+        "max_amount": 4000,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr B",
+          "date": "2026-10-10",
+          "note": null
+        }
+      }
+    ],
+    "events": [],
+    "proposed": {
+      "regimen_id": "reg-paracetamol-codeine-prn",
+      "units": 2,
+      "at": "2026-12-05T12:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": true,
+      "next_allowed_at": "2026-12-05T12:00:00Z",
+      "reasons": [],
+      "totals": [
+        {
+          "ingredient": "paracetamol",
+          "window_hours": 24,
+          "used_mg": 0,
+          "proposed_mg": 1000,
+          "max_mg": 4000,
+          "contributing_dose_ids": []
+        }
+      ],
+      "warnings": [
+        "no_limit_recorded"
+      ]
+    }
+  }
+}

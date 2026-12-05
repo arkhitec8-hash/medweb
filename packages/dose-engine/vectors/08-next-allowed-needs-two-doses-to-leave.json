@@ -1,0 +1,144 @@
+{
+  "name": "next_allowed_needs_two_doses_to_leave",
+  "description": "4000 mg recorded (500 + 500 + 1000 + 1000 + 1000). 1000 mg more needs 1000 mg to leave: the first 500 mg leaves at 14:00 (not enough), the second at 16:00.",
+  "input": {
+    "now": "2026-12-05T06:00:00Z",
+    "products": [
+      {
+        "id": "prod-paracetamol-500",
+        "name": "Paracetamol 500 mg tablet",
+        "form": "tablet",
+        "release": "immediate",
+        "unit": "tablet",
+        "ingredients": [
+          {
+            "ingredient": "paracetamol",
+            "mg_per_unit": 500
+          }
+        ]
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-paracetamol-prn",
+        "product_id": "prod-paracetamol-500",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "pain",
+        "units_per_dose": 2,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr B",
+          "date": "2026-10-10",
+          "note": null
+        }
+      }
+    ],
+    "limits": [
+      {
+        "id": "lim-paracetamol-24h",
+        "scope": "ingredient",
+        "ingredient": "paracetamol",
+        "regimen_id": null,
+        "window_hours": 24,
+        "max_amount": 4000,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr B",
+          "date": "2026-10-10",
+          "note": null
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-1",
+        "regimen_id": "reg-paracetamol-prn",
+        "taken_at": "2026-12-04T14:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 1,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-2",
+        "regimen_id": "reg-paracetamol-prn",
+        "taken_at": "2026-12-04T16:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 1,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-3",
+        "regimen_id": "reg-paracetamol-prn",
+        "taken_at": "2026-12-04T20:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-4",
+        "regimen_id": "reg-paracetamol-prn",
+        "taken_at": "2026-12-05T00:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-5",
+        "regimen_id": "reg-paracetamol-prn",
+        "taken_at": "2026-12-05T04:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      }
+    ],
+    "proposed": {
+      "regimen_id": "reg-paracetamol-prn",
+      "units": 2,
+      "at": "2026-12-05T06:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": false,
+      "next_allowed_at": "2026-12-05T16:00:00Z",
+      "reasons": [
+        {
+          "rule": "ingredient_window",
+          "limit_id": "lim-paracetamol-24h",
+          "source": "Dr B, 2026-10-10",
+          "earliest_at": "2026-12-05T16:00:00Z"
+        }
+      ],
+      "totals": [
+        {
+          "ingredient": "paracetamol",
+          "window_hours": 24,
+          "used_mg": 4000,
+          "proposed_mg": 1000,
+          "max_mg": 4000,
+          "contributing_dose_ids": [
+            "ev-1",
+            "ev-2",
+            "ev-3",
+            "ev-4",
+            "ev-5"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

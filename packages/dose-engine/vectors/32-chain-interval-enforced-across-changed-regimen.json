@@ -1,0 +1,117 @@
+{
+  "name": "chain_interval_enforced_across_changed_regimen",
+  "description": "The regimen was changed (v1 superseded by v2, same lineage_id). The dose on v1 at 10:00 still counts for v2's 240 min interval, so a v2 dose at 12:00 is blocked until 14:00. The reason's source is the proposed (v2) row's.",
+  "input": {
+    "now": "2026-12-05T12:00:00Z",
+    "products": [
+      {
+        "id": "prod-oxycodone-5-ir",
+        "name": "Oxycodone 5 mg capsule",
+        "form": "capsule",
+        "release": "immediate",
+        "unit": "capsule",
+        "ingredients": [
+          {
+            "ingredient": "oxycodone",
+            "mg_per_unit": 5
+          }
+        ]
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-oxycodone-prn-v1",
+        "product_id": "prod-oxycodone-5-ir",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "breakthrough pain",
+        "units_per_dose": 1,
+        "min_interval_minutes": 240,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr A",
+          "date": "2026-11-01",
+          "note": null
+        }
+      },
+      {
+        "id": "reg-oxycodone-prn-v2",
+        "product_id": "prod-oxycodone-5-ir",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "breakthrough pain",
+        "units_per_dose": 2,
+        "min_interval_minutes": 240,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr A",
+          "date": "2026-12-01",
+          "note": null
+        },
+        "lineage_id": "reg-oxycodone-prn-v1"
+      }
+    ],
+    "limits": [
+      {
+        "id": "lim-oxycodone-24h",
+        "scope": "ingredient",
+        "ingredient": "oxycodone",
+        "regimen_id": null,
+        "window_hours": 24,
+        "max_amount": 40,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr A",
+          "date": "2026-11-01",
+          "note": null
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-1",
+        "regimen_id": "reg-oxycodone-prn-v1",
+        "taken_at": "2026-12-05T10:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 1,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      }
+    ],
+    "proposed": {
+      "regimen_id": "reg-oxycodone-prn-v2",
+      "units": 2,
+      "at": "2026-12-05T12:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": false,
+      "next_allowed_at": "2026-12-05T14:00:00Z",
+      "reasons": [
+        {
+          "rule": "min_interval",
+          "limit_id": null,
+          "source": "Dr A, 2026-12-01",
+          "earliest_at": "2026-12-05T14:00:00Z"
+        }
+      ],
+      "totals": [
+        {
+          "ingredient": "oxycodone",
+          "window_hours": 24,
+          "used_mg": 5,
+          "proposed_mg": 10,
+          "max_mg": 40,
+          "contributing_dose_ids": [
+            "ev-1"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

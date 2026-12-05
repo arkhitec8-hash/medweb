@@ -1,0 +1,133 @@
+{
+  "name": "rolling_24h_window_not_midnight_reset",
+  "description": "Four 1000 mg doses between 14:00 yesterday and 02:00 today (UTC, logged in Europe/London). A midnight reset would see only 1000 mg; the rolling window sees 4000 mg, so 1000 mg more is over 4000 mg. Next allowed when the 14:00 dose leaves the window.",
+  "input": {
+    "now": "2026-12-05T06:00:00Z",
+    "products": [
+      {
+        "id": "prod-paracetamol-500",
+        "name": "Paracetamol 500 mg tablet",
+        "form": "tablet",
+        "release": "immediate",
+        "unit": "tablet",
+        "ingredients": [
+          {
+            "ingredient": "paracetamol",
+            "mg_per_unit": 500
+          }
+        ]
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-paracetamol-prn",
+        "product_id": "prod-paracetamol-500",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "pain",
+        "units_per_dose": 2,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr B",
+          "date": "2026-10-10",
+          "note": null
+        }
+      }
+    ],
+    "limits": [
+      {
+        "id": "lim-paracetamol-24h",
+        "scope": "ingredient",
+        "ingredient": "paracetamol",
+        "regimen_id": null,
+        "window_hours": 24,
+        "max_amount": 4000,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr B",
+          "date": "2026-10-10",
+          "note": null
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-1",
+        "regimen_id": "reg-paracetamol-prn",
+        "taken_at": "2026-12-04T14:00:00Z",
+        "zone": "Europe/London",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-2",
+        "regimen_id": "reg-paracetamol-prn",
+        "taken_at": "2026-12-04T18:00:00Z",
+        "zone": "Europe/London",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-3",
+        "regimen_id": "reg-paracetamol-prn",
+        "taken_at": "2026-12-04T22:00:00Z",
+        "zone": "Europe/London",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-4",
+        "regimen_id": "reg-paracetamol-prn",
+        "taken_at": "2026-12-05T02:00:00Z",
+        "zone": "Europe/London",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      }
+    ],
+    "proposed": {
+      "regimen_id": "reg-paracetamol-prn",
+      "units": 2,
+      "at": "2026-12-05T06:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": false,
+      "next_allowed_at": "2026-12-05T14:00:00Z",
+      "reasons": [
+        {
+          "rule": "ingredient_window",
+          "limit_id": "lim-paracetamol-24h",
+          "source": "Dr B, 2026-10-10",
+          "earliest_at": "2026-12-05T14:00:00Z"
+        }
+      ],
+      "totals": [
+        {
+          "ingredient": "paracetamol",
+          "window_hours": 24,
+          "used_mg": 4000,
+          "proposed_mg": 1000,
+          "max_mg": 4000,
+          "contributing_dose_ids": [
+            "ev-1",
+            "ev-2",
+            "ev-3",
+            "ev-4"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

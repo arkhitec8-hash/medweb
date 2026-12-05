@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- viewport-fit=cover: safe-area insets (notch, home bar) reach the app when opened from the home screen. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <meta name="description" content="A personal health record: medicines and doses, symptoms, visits and procedures on one timeline." />
+    <!-- Health information: keep it out of search engines and referrers. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Installable web app. No service worker: nothing (app shell or data) is cached by the app. -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="medweb" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#1B4F8F" />
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; margin: 0; background-color: #F4F5F2; }
+      #root { display: flex; height: 100%; flex: 1; }
+      /* Visible keyboard focus everywhere (desktop keyboard use). Mouse clicks do not show it. */
+      *:focus { outline: none; }
+      *:focus-visible { outline: 3px solid #E0A100 !important; outline-offset: 2px; border-radius: 6px; }
+      input:focus-visible, textarea:focus-visible { outline: 3px solid #E0A100 !important; outline-offset: 0; }
+    </style>
+  </head>
+  <body>
+    <noscript>This app needs JavaScript.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

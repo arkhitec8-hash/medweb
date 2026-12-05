@@ -1,0 +1,131 @@
+{
+  "name": "half_tablet_whole_tablet_over_limits",
+  "description": "Same history, proposing a whole tablet: 10 mg > 7.5 mg and 2 > 1.5 tablets. Both rules are met again when the 00:00 half tablet leaves the window.",
+  "input": {
+    "now": "2026-12-05T12:00:00Z",
+    "products": [
+      {
+        "id": "prod-diazepam-5",
+        "name": "Diazepam 5 mg tablet",
+        "form": "tablet",
+        "release": "immediate",
+        "unit": "tablet",
+        "ingredients": [
+          {
+            "ingredient": "diazepam",
+            "mg_per_unit": 5
+          }
+        ]
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-diazepam-prn",
+        "product_id": "prod-diazepam-5",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "muscle spasm",
+        "units_per_dose": 0.5,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr E",
+          "date": "2026-07-01",
+          "note": null
+        }
+      }
+    ],
+    "limits": [
+      {
+        "id": "lim-diazepam-24h",
+        "scope": "ingredient",
+        "ingredient": "diazepam",
+        "regimen_id": null,
+        "window_hours": 24,
+        "max_amount": 7.5,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr E",
+          "date": "2026-07-01",
+          "note": null
+        }
+      },
+      {
+        "id": "lim-diazepam-tablets-24h",
+        "scope": "regimen",
+        "ingredient": null,
+        "regimen_id": "reg-diazepam-prn",
+        "window_hours": 24,
+        "max_amount": 1.5,
+        "amount_unit": "units",
+        "source": {
+          "prescriber": "Dr E",
+          "date": "2026-07-01",
+          "note": null
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-1",
+        "regimen_id": "reg-diazepam-prn",
+        "taken_at": "2026-12-05T00:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 0.5,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-2",
+        "regimen_id": "reg-diazepam-prn",
+        "taken_at": "2026-12-05T06:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 0.5,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      }
+    ],
+    "proposed": {
+      "regimen_id": "reg-diazepam-prn",
+      "units": 1,
+      "at": "2026-12-05T12:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": false,
+      "next_allowed_at": "2026-12-06T00:00:00Z",
+      "reasons": [
+        {
+          "rule": "ingredient_window",
+          "limit_id": "lim-diazepam-24h",
+          "source": "Dr E, 2026-07-01",
+          "earliest_at": "2026-12-06T00:00:00Z"
+        },
+        {
+          "rule": "regimen_window",
+          "limit_id": "lim-diazepam-tablets-24h",
+          "source": "Dr E, 2026-07-01",
+          "earliest_at": "2026-12-06T00:00:00Z"
+        }
+      ],
+      "totals": [
+        {
+          "ingredient": "diazepam",
+          "window_hours": 24,
+          "used_mg": 5,
+          "proposed_mg": 5,
+          "max_mg": 7.5,
+          "contributing_dose_ids": [
+            "ev-1",
+            "ev-2"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

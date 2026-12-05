@@ -1,0 +1,14 @@
+{
+  "name": "@medweb/supabase",
+  "private": true,
+  "version": "0.0.0",
+  "description": "medweb Postgres migrations and their local PGlite test harness. Nothing is deployed from here.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 'tests/*.test.mjs'"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.14"
+  }
+}

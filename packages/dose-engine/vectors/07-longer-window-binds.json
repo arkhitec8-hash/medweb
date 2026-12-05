@@ -1,0 +1,233 @@
+{
+  "name": "longer_window_binds",
+  "description": "24 h limit 30 mg and 168 h limit 100 mg. 10 mg in the last 24 h (fine) but 100 mg in the last 168 h, so 5 mg more breaks the 168 h limit. ev-00 is exactly 168 h before t and is outside the window (t - window < taken_at). Next allowed when ev-01 leaves at 13:00.",
+  "input": {
+    "now": "2026-12-05T12:00:00Z",
+    "products": [
+      {
+        "id": "prod-oxycodone-5-ir",
+        "name": "Oxycodone 5 mg capsule",
+        "form": "capsule",
+        "release": "immediate",
+        "unit": "capsule",
+        "ingredients": [
+          {
+            "ingredient": "oxycodone",
+            "mg_per_unit": 5
+          }
+        ]
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-oxycodone-prn",
+        "product_id": "prod-oxycodone-5-ir",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "breakthrough pain",
+        "units_per_dose": 1,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr A",
+          "date": "2026-11-01",
+          "note": null
+        }
+      }
+    ],
+    "limits": [
+      {
+        "id": "lim-oxycodone-24h",
+        "scope": "ingredient",
+        "ingredient": "oxycodone",
+        "regimen_id": null,
+        "window_hours": 24,
+        "max_amount": 30,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr A",
+          "date": "2026-11-01",
+          "note": null
+        }
+      },
+      {
+        "id": "lim-oxycodone-168h",
+        "scope": "ingredient",
+        "ingredient": "oxycodone",
+        "regimen_id": null,
+        "window_hours": 168,
+        "max_amount": 100,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr A",
+          "date": "2026-11-01",
+          "note": null
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-00",
+        "regimen_id": "reg-oxycodone-prn",
+        "taken_at": "2026-11-28T12:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-01",
+        "regimen_id": "reg-oxycodone-prn",
+        "taken_at": "2026-11-28T13:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-02",
+        "regimen_id": "reg-oxycodone-prn",
+        "taken_at": "2026-11-29T12:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-03",
+        "regimen_id": "reg-oxycodone-prn",
+        "taken_at": "2026-11-30T12:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-04",
+        "regimen_id": "reg-oxycodone-prn",
+        "taken_at": "2026-12-01T12:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-05",
+        "regimen_id": "reg-oxycodone-prn",
+        "taken_at": "2026-12-02T12:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-06",
+        "regimen_id": "reg-oxycodone-prn",
+        "taken_at": "2026-12-03T12:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-07",
+        "regimen_id": "reg-oxycodone-prn",
+        "taken_at": "2026-12-04T00:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-08",
+        "regimen_id": "reg-oxycodone-prn",
+        "taken_at": "2026-12-04T06:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-09",
+        "regimen_id": "reg-oxycodone-prn",
+        "taken_at": "2026-12-04T11:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      },
+      {
+        "id": "ev-10",
+        "regimen_id": "reg-oxycodone-prn",
+        "taken_at": "2026-12-05T06:00:00Z",
+        "zone": "Australia/Sydney",
+        "units": 2,
+        "status": "taken",
+        "voided": false,
+        "logged_by": "patient"
+      }
+    ],
+    "proposed": {
+      "regimen_id": "reg-oxycodone-prn",
+      "units": 1,
+      "at": "2026-12-05T12:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": false,
+      "next_allowed_at": "2026-12-05T13:00:00Z",
+      "reasons": [
+        {
+          "rule": "ingredient_window",
+          "limit_id": "lim-oxycodone-168h",
+          "source": "Dr A, 2026-11-01",
+          "earliest_at": "2026-12-05T13:00:00Z"
+        }
+      ],
+      "totals": [
+        {
+          "ingredient": "oxycodone",
+          "window_hours": 24,
+          "used_mg": 10,
+          "proposed_mg": 5,
+          "max_mg": 30,
+          "contributing_dose_ids": [
+            "ev-10"
+          ]
+        },
+        {
+          "ingredient": "oxycodone",
+          "window_hours": 168,
+          "used_mg": 100,
+          "proposed_mg": 5,
+          "max_mg": 100,
+          "contributing_dose_ids": [
+            "ev-01",
+            "ev-02",
+            "ev-03",
+            "ev-04",
+            "ev-05",
+            "ev-06",
+            "ev-07",
+            "ev-08",
+            "ev-09",
+            "ev-10"
+          ]
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "proposed_units_alone_exceed_limit",
+  "description": "10 tablets x 500 mg = 5000 mg is more than the 4000 mg limit with nothing else recorded: next_allowed_at and earliest_at are null.",
+  "input": {
+    "now": "2026-12-05T12:00:00Z",
+    "products": [
+      {
+        "id": "prod-paracetamol-500",
+        "name": "Paracetamol 500 mg tablet",
+        "form": "tablet",
+        "release": "immediate",
+        "unit": "tablet",
+        "ingredients": [
+          {
+            "ingredient": "paracetamol",
+            "mg_per_unit": 500
+          }
+        ]
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-paracetamol-prn",
+        "product_id": "prod-paracetamol-500",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "pain",
+        "units_per_dose": 2,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr B",
+          "date": "2026-10-10",
+          "note": null
+        }
+      }
+    ],
+    "limits": [
+      {
+        "id": "lim-paracetamol-24h",
+        "scope": "ingredient",
+        "ingredient": "paracetamol",
+        "regimen_id": null,
+        "window_hours": 24,
+        "max_amount": 4000,
+        "amount_unit": "mg",
+        "source": {
+          "prescriber": "Dr B",
+          "date": "2026-10-10",
+          "note": null
+        }
+      }
+    ],
+    "events": [],
+    "proposed": {
+      "regimen_id": "reg-paracetamol-prn",
+      "units": 10,
+      "at": "2026-12-05T12:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": false,
+      "next_allowed_at": null,
+      "reasons": [
+        {
+          "rule": "ingredient_window",
+          "limit_id": "lim-paracetamol-24h",
+          "source": "Dr B, 2026-10-10",
+          "earliest_at": null
+        }
+      ],
+      "totals": [
+        {
+          "ingredient": "paracetamol",
+          "window_hours": 24,
+          "used_mg": 0,
+          "proposed_mg": 5000,
+          "max_mg": 4000,
+          "contributing_dose_ids": []
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

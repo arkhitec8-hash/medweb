@@ -1,0 +1,58 @@
+{
+  "name": "no_limit_recorded",
+  "description": "No limit and no minimum interval are recorded: within recorded limits (there are none), with the no_limit_recorded warning and nothing invented.",
+  "input": {
+    "now": "2026-12-05T12:00:00Z",
+    "products": [
+      {
+        "id": "prod-ibuprofen-200",
+        "name": "Ibuprofen 200 mg tablet",
+        "form": "tablet",
+        "release": "immediate",
+        "unit": "tablet",
+        "ingredients": [
+          {
+            "ingredient": "ibuprofen",
+            "mg_per_unit": 200
+          }
+        ]
+      }
+    ],
+    "regimens": [
+      {
+        "id": "reg-ibuprofen-prn",
+        "product_id": "prod-ibuprofen-200",
+        "kind": "as_needed",
+        "schedule_times": [],
+        "as_needed_reason": "pain",
+        "units_per_dose": 1,
+        "min_interval_minutes": null,
+        "counts_toward_ingredient_total": true,
+        "exclusion": null,
+        "source": {
+          "prescriber": "Dr D",
+          "date": "2026-08-20",
+          "note": null
+        }
+      }
+    ],
+    "limits": [],
+    "events": [],
+    "proposed": {
+      "regimen_id": "reg-ibuprofen-prn",
+      "units": 1,
+      "at": "2026-12-05T12:00:00Z"
+    }
+  },
+  "expected": {
+    "result": {
+      "within_recorded_limits": true,
+      "next_allowed_at": "2026-12-05T12:00:00Z",
+      "reasons": [],
+      "totals": [],
+      "warnings": [
+        "no_limit_recorded"
+      ]
+    }
+  }
+}

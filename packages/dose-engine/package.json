@@ -1,0 +1,27 @@
+{
+  "name": "@medweb/dose-engine",
+  "version": "0.1.0",
+  "description": "Pure TypeScript implementation of docs/dose-rules.md for instant on-screen feedback. The database is the authority.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "vectors"
+  ],
+  "scripts": {
+    "test": "node --test --disable-warning=ExperimentalWarning test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "fast-check": "^4.11.0",
+    "typescript": "^5.9.3"
+  }
+}
